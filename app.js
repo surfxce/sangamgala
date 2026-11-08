@@ -203,18 +203,18 @@ document.addEventListener('click',event=>{
 const executionLinks=[...document.querySelectorAll('.execution-nav a')];
 const creativeNav=document.querySelector('#creative-subnav');
 const creativeHeading=document.querySelector('#creative-nav-heading');
-const executionSections=[...document.querySelectorAll('.execution-section')];
+const executionSections=[...document.querySelectorAll('.execution-section,#ticket-rounds,#revenue-curve')];
 const creativeAssets=[...document.querySelectorAll('.creative-asset')];
 let executionScrollFrame=0;
 function syncExecutionNavigation(){
  executionScrollFrame=0;
  const sections=executionSections.filter(section=>section.getClientRects().length);
  if(!sections.length)return;
- const navHeight=document.querySelector('#marketing-workspace .execution-nav').getBoundingClientRect().height;
+ const navHeight=sections[0].closest('.execution-layout').querySelector('.execution-nav').getBoundingClientRect().height;
  const mobile=matchMedia('(max-width:620px)').matches;
  const line=mobile?150+navHeight:205;
  let active=sections[0];
- for(const section of sections)if(section.getBoundingClientRect().top<=line+30)active=section;
+ for(const section of sections)if(section.getBoundingClientRect().top<=line+40)active=section;
  const creative=active.id==='creative-assets';
  creativeNav.hidden=!creative;
  creativeHeading.setAttribute('aria-expanded',String(creative));
