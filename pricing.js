@@ -6,6 +6,10 @@ const number = value => new Intl.NumberFormat('en-AU').format(value);
 const escape = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 let rounds = starterRounds();
 let cost = 6500000;
+let attendanceBasis = rounds.map(round => ({ members: round.members, nonMembers: round.nonMembers }));
+function rememberAttendanceMix() {
+  attendanceBasis = rounds.map(round => ({ members: round.members, nonMembers: round.nonMembers }));
+}
 
 function drawRounds() {
   const field = (index, name, label, value, moneyField) => `<div><label for="round-${name}-${index}">${label}</label><div class="pricing-field">${moneyField ? '<span>$</span>' : ''}<input id="round-${name}-${index}" data-round="${index}" data-field="${name}" type="number" min="0" max="${moneyField ? '100000' : '10000'}" step="${moneyField ? '0.01' : '1'}" value="${moneyField ? value / 100 : value}" required inputmode="${moneyField ? 'decimal' : 'numeric'}" aria-label="Round ${index + 1} ${label.toLowerCase()}"><span>${moneyField ? 'AUD' : 'seats'}</span></div></div>`;
@@ -87,12 +91,16 @@ function validNumber(input) {
   return Number(input.value);
 }
 function changeAttendance(total) {
-  const wasEmpty = rounds.every(round => !roundPeople(round));
-  rounds = redistribute(rounds, total);
+  // Keep a stable allocation basis while typing or dragging. Re-apportioning
+  // each intermediate whole-ticket result would gradually distort the mix.
+  const basis = rounds.map((round, index) => ({ ...round, ...attendanceBasis[index] }));
+  const wasEmpty = basis.every(round => !roundPeople(round));
+  rounds = redistribute(basis, total);
   if (wasEmpty) rounds = setMemberShare(rounds, Number($('#pricing-member-share').value));
 }
 function changeMemberShare(percent) {
   rounds = setMemberShare(rounds, percent);
+  rememberAttendanceMix();
   $('#pricing-member-share').value = percent;
   $('#pricing-member-share-range').value = percent;
   render({ allocationsChanged: true });
@@ -119,6 +127,7 @@ $('#pricing-budget').addEventListener('input', event => {
 });
 $('#pricing-round-count').addEventListener('change', event => {
   rounds = resizeRounds(rounds, Number(event.target.value));
+  rememberAttendanceMix();
   showValidation(); drawRounds(); render();
 });
 $('#pricing-round-rows').addEventListener('input', event => {
@@ -135,10 +144,12 @@ $('#pricing-round-rows').addEventListener('input', event => {
     showValidation('Keep the total attendance at 10,000 people or fewer.'); return;
   }
   rounds[index][field] = priceField ? Math.round(value * 100) : value;
+  if (!priceField) rememberAttendanceMix();
   render();
 });
 $('#pricing-reset').addEventListener('click', () => {
   rounds = starterRounds(); cost = 6500000;
+  rememberAttendanceMix();
   $('#pricing-budget').value = 65000;
   $('#pricing-round-count').value = 4;
   $('#pricing-member-share').value = 70;
