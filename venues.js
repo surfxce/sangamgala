@@ -102,7 +102,7 @@ function renderDeck(evalsCache) {
           <div><span>Capacity</span><strong>${v.capWithDF ?? 'TBC'} w/ DF · ${v.capNoDF ?? 'TBC'} w/o</strong><small>${escape(v.capWithDFNote)}</small></div>
           <div><span>2-Course Food</span><strong>$${e.foodPP.toFixed(2)} pp</strong><small>${escape(v.foodDetail)}</small></div>
           <div><span>Min Spend / Hire</span><strong>${escape(v.minSpendText)}</strong><small>Est. net hire: ${e.hireTbc ? 'TBC' : fmt(e.netHire)}</small></div>
-          <div><span>AV &amp; Security</span><strong>${v.avTbc ? 'AV TBC' : fmt(e.avTotal)} · ${e.sec.tbc ? 'Sec TBC' : fmt(e.sec.total)}</strong><small>${escape(v.avSummary)} · ${escape(e.sec.label)}</small></div>
+          <div><span>AV &amp; Security</span><strong>${e.avTotal > 0 ? (v.avTbc ? `~${fmt(e.avTotal)} est.` : fmt(e.avTotal)) : 'AV TBC'} · ${e.sec.tbc ? 'Sec TBC' : fmt(e.sec.total)}</strong><small>${escape(v.avSummary)} · ${escape(e.sec.label)}</small></div>
         </div>
       </div>
 
@@ -164,7 +164,7 @@ function renderMatrix(evals) {
           <small>${escape(v.minSpendText)}</small>
         </td>
         <td>
-          <div><strong>AV:</strong> ${v.avTbc ? 'TBC' : fmt(e.avTotal)}</div>
+          <div><strong>AV:</strong> ${e.avTotal > 0 ? (v.avTbc ? `~${fmt(e.avTotal)} est.` : fmt(e.avTotal)) : 'TBC'}</div>
           <div><small>Sec: ${e.sec.tbc ? 'TBC' : fmt(e.sec.total)}</small></div>
         </td>
         <td class="v-col-right">

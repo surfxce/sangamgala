@@ -118,15 +118,15 @@ export const VENUE_OPTIONS = [
     capNoDF: null,
     capNoDFNote: 'Not separately stated (710 Hall C banquet max)',
     foodBasePP: 84.50,
-    foodSummary: '~$84.50 pp (2026)',
-    foodDetail: 'Main & Dessert from $64 / avg $75 pp + $9.50 pp ($4.75/course) alt drop = ~$84.50 pp (2026 rate; allow +5% 2027; +10% Sun).',
+    foodSummary: '$73.50–$84.50+ pp (2026)',
+    foodDetail: 'À la carte dishes (not fixed $99): Mains $41 Veg / $44 Chicken / $49 Fish or Lamb / $52–$72 Beef + $23 Dessert + $9.50 ($4.75/course) alt drop = $73.50–$84.50+ pp (2026; +5% 2027; +10% Sun). Limited South Asian fusion items (Barramundi w/ pakora & curry sauce $49, Veg curry $41, $14 Butter Chicken/Veg Curry bowls).',
     bevPolicy: 'flexible',
-    bevBadge: 'Cash Bar Included',
-    bevDetail: 'Not compulsory — proposal uses cash bar ($550 setup fee per bar + $5,000 min bar spend absorbed by guest sales). Drink packages on request (TBC).',
-    softPkg: { 3: null, 4: null, 5: null, name: 'Packages on request (TBC)' },
-    alcPkg: { 3: null, 4: null, 5: null, name: 'Packages on request (TBC)' },
+    bevBadge: 'Cash / 1h Champ Bar',
+    bevDetail: 'No compulsory package. Cash bar ($550 setup/bar + $5k min guest sales). Verified 2026 pkgs: Soft Drink & Juice 4h $30.50 / 5h $33.50; House Alcohol 4h $54 / 5h $59 (+5% 2027). 1-hr Champagne Bar ($16 pp, setup incl.) can absorb F&B shortfall $1-for-$1 before cash bar (confirm standalone rule).',
+    softPkg: { 3: 25.50, 4: 30.50, 5: 33.50, name: 'Soft Drink & Juice Pkg (2026)' },
+    alcPkg: { 3: 45, 4: 54, 5: 59, name: 'House Package (2026)' },
     minSpendText: '$61,650 min + $6,880 hire',
-    hirePolicyText: '$17,200 gross hire discounted to $6,880 net hire once $61,650 F&B min is met. $5,000 refundable bond + $20M PLI required. 0700–2359 access.',
+    hirePolicyText: '$17,200 gross hire discounted to $6,880 net hire once $61,650 F&B min is met. $5,000 refundable bond + $20M PLI required. 0700–2359 access (incl. 600m² Upper Foyer & 40m² Green Room).',
     calcNetHire: fb => 6880 + Math.max(0, 61650 - fb),
     securitySummary: 'Sat $73/h (+5%) • Medic TBC',
     securityDetail: 'Approx 1 guard per 200 pax (4h min): $62 M–F / $73 Sat / $93 Sun per hr (+5% 2027). Medic ($82.50–$126.50/h) & Dock Marshal ($55/h) may apply.',
@@ -135,23 +135,23 @@ export const VENUE_OPTIONS = [
       const rate = (day === 'sun' ? 93 : 73) * (cpi ? 1.05 : 1);
       return { total: guards * 5 * rate, label: `${guards} guards × 5h @ $${rate.toFixed(2)}`, tbc: false };
     },
-    avKnown: 0,
+    avKnown: 18500,
     avTbc: true,
-    avSummary: 'Microhire TBC',
-    avDetail: '15-pc stage, 60m draping, lectern & 9m×5m DF included in hire. Microhire AV quote TBC; external AV incurs $110+GST/hr Technician on Duty (min 4h) + reset fees.',
+    avSummary: '~$17k–$20k est. (Microhire TBC)',
+    avDetail: 'Microhire forgot/TBC — budgeting $18,500 ($17k–$20k est.) placeholder. 15-pc stage, 60m draping, lectern & 9m×5m DF included in hire; external AV incurs $110+GST/hr Tech on Duty (min 4h) + reset fees.',
     pros: [
       'Prime Sat 20 Nov 2027 tentatively held — peak weekend night with no Sunday surcharge.',
-      'True 500–710 guest capacity with a 9m × 5m dancefloor & 15-piece stage already included.',
-      'Cash bar built into proposal ($550/bar + $5k guest spend absorbed by sales).',
-      'Full 07:00–23:59 access plus complimentary Green Room & Upper Foyer.'
+      'True 500–710 guest capacity (9m×5m DF + 15-pc stage incl.), 07:00–23:59 access, 40m² Green Room & 600m² Upper Foyer.',
+      'Cash bar ($550/bar + $5k guest min) or 1-hr Champagne Bar ($16 pp, setup incl.) — every $1 below $61,650 cuts F&B shortfall $1-for-$1.',
+      'À la carte 2-course pricing ($73.50–$84.50 pp in 2026) beats flat $99 estimates & includes 4 South-Asian-inspired dishes.'
     ],
     cons: [
-      'High fixed commitment: $61,650 F&B min + $6,880 net hire + $5,000 refundable bond + $20M PLI.',
-      '2026 menu pricing (~$84.50 pp avg) requires +5% escalation budget for Nov 2027.',
-      'Microhire AV quote still TBC; external AV triggers $110+GST/hr Tech on Duty + reset fees.',
-      'Additional event security ($73/h Sat), Event Medic & Dock Marshal costs extra/TBC.'
+      'Mostly Modern Australian menu — no full dedicated South Asian banquet menu listed (external Indian catering unlikely/unconfirmed).',
+      'Microhire AV quote still missing ($17k–$20k placeholder budgeted); external AV adds $110+GST/hr Tech fee.',
+      'Included DF caps at 9m × 5m — 2–3× larger DF reduces 710 Hall C seating (or needs fee-waived extra stock / Upper Foyer AV).',
+      'High fixed commitment: $61,650 F&B min + $6,880 hire + $5k bond + $20M PLI + +5% 2027 escalation & security/medic.'
     ],
-    nextAction: 'Request Microhire AV quote, 2027 alcohol pkg menu & Hall B pricing immediately.'
+    nextAction: 'Extend 8 Dec hold, chase Microhire AV quote, test custom South Asian menu, confirm 1h Champagne + Cash Bar & ask for extra DF tiles.'
   },
   {
     id: 'bcec',
@@ -490,7 +490,10 @@ export function evaluateVenue(v, state) {
   } else if (state.bevMode === 'soft') {
     const raw = v.softPkg[dur];
     if (raw !== null && raw !== undefined) {
-      const pp = raw * (v.id === 'hsw' && day === 'sun' ? 1.10 : 1);
+      let mult = 1;
+      if (v.id === 'ricc' && cpi) mult *= 1.05;
+      if (v.id === 'hsw' && day === 'sun') mult *= 1.10;
+      const pp = raw * mult;
       bevTotal = pp * billedPax;
       bevNote = `${v.softPkg.name} (${dur}h @ $${pp.toFixed(2)} pp)`;
     } else {
@@ -502,6 +505,7 @@ export function evaluateVenue(v, state) {
     if (raw !== null && raw !== undefined) {
       let mult = 1;
       if (isBcec && cpi) mult = 1.04;
+      if (v.id === 'ricc' && cpi) mult *= 1.05;
       if (v.id === 'hsw' && day === 'sun') mult = 1.10;
       const pp = raw * mult;
       bevTotal = pp * billedPax;
